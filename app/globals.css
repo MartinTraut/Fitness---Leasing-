@@ -1,0 +1,697 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Fitness Leasing – Gestaltungssystem
+   Farbe: genau zwei Farben, beide aus dem Logo gemessen. Laub ist das Grün
+   von „Leasing“, Stahl das Grau von „Fitness“. Kein zweites Grün.
+   Form: Was man anfasst, ist weich gerundet wie die Buchstaben im Logo.
+   Fotos und Flächen bleiben kantig. Kleine Symbole stehen ohne Kasten.
+------------------------------------------------------------------- */
+
+:root {
+  --weiss: #ffffff;
+  --estrich: #eff1ec;
+  --estrich-tief: #e2e6dc;
+  --graphit: #262b29;
+  --laub: #71ab2b;
+  --stahl: #575d5a;
+  --linie: #d5d9d2;
+  --herz: #d8232a;
+
+  --background: var(--weiss);
+  --foreground: var(--graphit);
+  --card: var(--weiss);
+  --card-foreground: var(--graphit);
+  --popover: var(--weiss);
+  --popover-foreground: var(--graphit);
+  --primary: var(--laub);
+  --primary-foreground: var(--graphit);
+  --secondary: var(--estrich);
+  --secondary-foreground: var(--graphit);
+  --muted: var(--estrich);
+  --muted-foreground: var(--stahl);
+  --accent: var(--estrich);
+  --accent-foreground: var(--graphit);
+  --destructive: #b4161c;
+  --border: var(--linie);
+  --input: #868c88;
+  --ring: var(--graphit);
+
+  --korn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23k)'/%3E%3C/svg%3E");
+
+  --rand: clamp(1.25rem, 4vw, 4rem);
+  --abschnitt: clamp(4rem, 6.5vw + 2.25rem, 8.5rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --kopf: 4.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-mona), system-ui, sans-serif;
+
+  --color-weiss: var(--weiss);
+  --color-estrich: var(--estrich);
+  --color-estrich-tief: var(--estrich-tief);
+  --color-graphit: var(--graphit);
+  --color-laub: var(--laub);
+  --color-stahl: var(--stahl);
+  --color-linie: var(--linie);
+  --color-herz: var(--herz);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --ease-griff: var(--ease);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-padding-top: calc(var(--kopf) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--weiss);
+    color: var(--graphit);
+    font-size: clamp(1rem, 0.15vw + 0.96rem, 1.125rem);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  .auf-dunkel :focus-visible {
+    outline-color: var(--laub);
+  }
+  /* Die Daumenleiste darf den Fokus nicht verdecken */
+  @media (max-width: 63.99rem) and (min-height: 501px) {
+    html {
+      scroll-padding-bottom: 6rem;
+    }
+  }
+  ::selection {
+    background: var(--laub);
+    color: var(--graphit);
+  }
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .rahmen {
+    width: min(100% - 2 * var(--rand), 88rem);
+    margin-inline: auto;
+  }
+  .abschnitt {
+    padding-block: var(--abschnitt);
+  }
+
+  /* Licht fällt in den Raum: Alle Verläufe sind Aufhellungen des Logo-Grüns. */
+  .licht-hero {
+    background:
+      radial-gradient(48% 58% at 74% 52%, #fcfdf6 0%, rgb(252 253 246 / 0) 100%),
+      radial-gradient(60% 60% at 100% 100%, #cfe3b3 0%, rgb(207 227 179 / 0) 100%),
+      radial-gradient(50% 55% at 0% 100%, #e3edd4 0%, rgb(227 237 212 / 0) 100%),
+      var(--estrich);
+  }
+  .licht {
+    background:
+      radial-gradient(70% 90% at 100% 0%, #fafcf5 0%, rgb(250 252 245 / 0) 100%),
+      radial-gradient(70% 100% at 0% 100%, #d9e8c3 0%, rgb(217 232 195 / 0) 100%),
+      var(--estrich);
+  }
+  /* wie .licht, geht aber oben und unten ohne Kante in Weiß über */
+  .licht-fluss {
+    background:
+      linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 0) 22%, rgb(255 255 255 / 0) 78%, #fff 100%),
+      radial-gradient(65% 75% at 4% 66%, #d5e6bd 0%, rgb(213 230 189 / 0) 100%),
+      radial-gradient(60% 70% at 96% 30%, #e2edd1 0%, rgb(226 237 209 / 0) 100%),
+      #f1f4ed;
+  }
+  /* Überlauf von Weiß in das Logo-Grün: oben ohne Kante aus der Seite heraus, nach unten und zu den Rändern
+     kräftiger. Gleiche Bauart wie .licht-fluss, dazu wandert das Licht langsam. */
+  .gruen {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: linear-gradient(to bottom, #fff 0%, #eff5e6 24%, #dcebc6 62%, #c3dd9f 100%);
+  }
+  .gruen::before,
+  .gruen::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .gruen::before {
+    inset: -18%;
+    background:
+      radial-gradient(36% 40% at 44% 50%, rgb(255 255 255 / 0.85) 0%, rgb(255 255 255 / 0) 100%),
+      radial-gradient(46% 52% at 10% 84%, rgb(113 171 43 / 0.62) 0%, rgb(113 171 43 / 0) 100%),
+      radial-gradient(40% 58% at 94% 62%, rgb(113 171 43 / 0.55) 0%, rgb(113 171 43 / 0) 100%),
+      radial-gradient(44% 34% at 62% 96%, rgb(150 200 80 / 0.5) 0%, rgb(150 200 80 / 0) 100%);
+    mask-image: linear-gradient(to bottom, transparent 16%, #000 48%);
+    animation: licht-wandern 16s ease-in-out infinite alternate;
+  }
+  .gruen::after {
+    inset: 0;
+    background: var(--korn);
+  }
+  @keyframes licht-wandern {
+    from {
+      transform: translate3d(-4%, 0, 0) rotate(-2deg);
+    }
+    to {
+      transform: translate3d(5%, 4%, 0) rotate(3deg) scale(1.06);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gruen::before {
+      animation: none;
+    }
+  }
+
+  /* Weiche Ecken wie die Strichenden im Logo. Wo der Browser es kann, als Superellipse. */
+  .rund {
+    border-radius: 0.9rem;
+  }
+  .rund-innen {
+    border-radius: 0.68rem;
+  }
+  @supports (corner-shape: squircle) {
+    .rund {
+      border-radius: 1.45rem;
+      corner-shape: squircle;
+    }
+    .rund-innen {
+      border-radius: 1.2rem;
+      corner-shape: squircle;
+    }
+  }
+
+  /* Liste mit wandernder Markierung. Telefon: zwei Spalten, ab 64rem eine. */
+  .gleiter {
+    width: 50%;
+    height: calc(100% / var(--mz));
+    transform: translate(calc(var(--mx) * 100%), calc(var(--my) * 100%));
+  }
+  @media (min-width: 64rem) {
+    .gleiter {
+      width: 100%;
+      height: calc(100% / var(--dz));
+      transform: translateY(calc(var(--n) * 100%));
+    }
+  }
+
+  /* Typografie: eine Familie, Hierarchie über Weite und Gewicht */
+  .t-hero {
+    font-size: clamp(2.2rem, 2.7vw + 1.3rem, 3.9rem);
+    font-stretch: 112%;
+    font-weight: 660;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .t-titel {
+    font-size: clamp(1.875rem, 1.7vw + 1.3rem, 3.125rem);
+    font-stretch: 110%;
+    font-weight: 640;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .t-zwischen {
+    font-size: clamp(1.4rem, 1vw + 1.05rem, 2.1rem);
+    font-stretch: 106%;
+    font-weight: 620;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .t-klein {
+    font-size: clamp(1.12rem, 0.3vw + 1.02rem, 1.3rem);
+    font-stretch: 103%;
+    font-weight: 620;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .t-lead {
+    font-size: clamp(1.1rem, 0.45vw + 0.98rem, 1.375rem);
+    line-height: 1.5;
+  }
+  .t-zahl {
+    font-size: clamp(2.6rem, 2.6vw + 1.6rem, 4.25rem);
+    font-stretch: 112%;
+    font-weight: 660;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .textlink {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--laub);
+    text-underline-offset: 0.3em;
+    transition: text-underline-offset 180ms var(--ease);
+  }
+  .textlink:hover {
+    text-underline-offset: 0.18em;
+  }
+
+  /* Fließtext auf Rechts- und Ratgeberseiten */
+  .lesen {
+    max-width: 44rem;
+  }
+  .lesen h2 {
+    font-size: clamp(1.4rem, 1vw + 1.05rem, 2rem);
+    font-stretch: 106%;
+    font-weight: 620;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-top: 2.6em;
+    margin-bottom: 0.7em;
+  }
+  .lesen h3 {
+    font-weight: 640;
+    font-size: 1.12em;
+    margin-top: 1.7em;
+    margin-bottom: 0.3em;
+  }
+  .lesen p + p {
+    margin-top: 1em;
+  }
+  .lesen ul {
+    list-style: disc;
+    padding-left: 1.2em;
+    margin-block: 0.8em;
+  }
+  .lesen a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* ---------------------------- Bewegung ---------------------------- */
+
+/* Fotos öffnen sich einmalig wie ein Rollladen. Ohne Scroll-Timeline
+   (oder mit reduzierter Bewegung) stehen sie einfach da. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wisch {
+      animation: wisch linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 85%;
+    }
+    .wisch > img {
+      animation: wisch-bild linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    @keyframes wisch {
+      from {
+        clip-path: inset(0 0 38% 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes wisch-bild {
+      from {
+        scale: 1.12;
+      }
+      to {
+        scale: 1;
+      }
+    }
+  }
+}
+
+@keyframes zeile-hoch {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 0.35em;
+  }
+  to {
+    clip-path: inset(-0.15em -0.1em -0.2em -0.1em);
+    translate: 0 0;
+  }
+}
+.auftritt {
+  animation: zeile-hoch 620ms var(--ease) both;
+  animation-delay: var(--v, 0ms);
+}
+
+@keyframes puls {
+  0% {
+    scale: 1;
+  }
+  45% {
+    scale: 1.04;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.puls {
+  animation: puls 420ms var(--ease);
+}
+
+@keyframes einblenden {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+/* Firma oder Privat: Beide Fassungen stehen im HTML, gezeigt wird die passende.
+   Erst ein bewusster Wechsel (data-wechsel) blendet über, der Seitenaufruf nicht. */
+html:not([data-kunde="privat"]) .nur-privat,
+html[data-kunde="privat"] .nur-firma {
+  display: none !important;
+}
+/* Beide Fassungen belegen denselben Platz, so hoch wie die längere: Beim Umschalten bewegt sich nichts */
+.paar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.paar > :is(.nur-firma, .nur-privat) {
+  grid-area: 1 / 1;
+}
+html:not([data-kunde="privat"]) .paar > .nur-privat,
+html[data-kunde="privat"] .paar > .nur-firma {
+  display: block !important;
+  visibility: hidden;
+  /* sonst blendet nur der erste Wechsel über */
+  animation: none;
+}
+html[data-wechsel] :is(span, p, a):is(.nur-firma, .nur-privat) {
+  animation: auftauchen 240ms ease-out;
+}
+@keyframes auftauchen {
+  from {
+    opacity: 0;
+  }
+}
+html[data-kunde="privat"] .kunden-wahl .schieber {
+  transform: translateX(100%);
+}
+.kunden-wahl[data-dunkel] label {
+  color: var(--weiss);
+}
+html:not([data-kunde="privat"]) .kunden-wahl[data-dunkel] label[data-wert="firma"],
+html[data-kunde="privat"] .kunden-wahl[data-dunkel] label[data-wert="privat"] {
+  color: var(--graphit);
+}
+
+/* Kontrastmodus des Systems: Die gewählte Fläche muss sichtbar bleiben */
+@media (forced-colors: active) {
+  .marke {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .marke ~ label:has(:checked) {
+    forced-color-adjust: none;
+    color: HighlightText !important;
+  }
+  button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Formularschritte kommen aus der Richtung, in die man geht */
+@keyframes schritt {
+  from {
+    opacity: 0;
+    translate: var(--von, 24px) 0;
+  }
+}
+
+/* Gestapelte Projekte: Das nächste Blatt schiebt sich über das vorige. */
+@media (min-width: 64rem) {
+  .stapel > li {
+    position: sticky;
+    top: calc(var(--kopf) + 1rem + var(--i) * 0.75rem);
+  }
+  .stapel > li + li > article {
+    border-top: 6px solid var(--weiss);
+  }
+}
+
+/* Einspaltige Raster dürfen nicht breiter werden als ihr Platz, auch nicht bei großer Systemschrift */
+@layer components {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@layer base {
+  h1,
+  h2,
+  h3,
+  p,
+  dt,
+  dd,
+  button {
+    overflow-wrap: break-word;
+  }
+  /* anywhere zählt auch bei der Mindestbreite, sonst sprengt große Systemschrift die Felder */
+  a,
+  label {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Fotos liegen in beschnittenen Flächen, dort muss der Fokusrahmen innen sitzen */
+.ring-innen:focus-visible {
+  outline: none;
+}
+.ring-innen:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 4px var(--graphit),
+    inset 0 0 0 7px var(--weiss);
+}
+
+@keyframes aufziehen {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Aufklappen ohne Höhenmessung */
+.klappe {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 340ms var(--ease);
+}
+html[data-ruhe] .klappe {
+  transition: none;
+}
+.klappe[data-offen="true"] {
+  grid-template-rows: 1fr;
+}
+.klappe > div {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 340ms;
+}
+.klappe[data-offen="true"] > div {
+  visibility: visible;
+}
+
+/* Seitenwechsel: kurz, weil häufig */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+::view-transition-group(.foto) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease);
+}
+
+.keine-leiste {
+  scrollbar-width: none;
+}
+.keine-leiste::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Menü und Projektansicht: Bühne abdunkeln, Fläche aufziehen */
+dialog::backdrop {
+  transition:
+    opacity 260ms var(--ease),
+    overlay 260ms allow-discrete,
+    display 260ms allow-discrete;
+  opacity: 0;
+}
+dialog[open]::backdrop {
+  opacity: 1;
+}
+.menue {
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 300ms var(--ease),
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+}
+.menue[open] {
+  clip-path: inset(0);
+}
+@starting-style {
+  .menue[open] {
+    clip-path: inset(0 0 100% 0);
+  }
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  /* Die Rinne der Bildlaufleiste liegt außerhalb des Backdrops */
+  background: color-mix(in srgb, var(--graphit) 80%, var(--weiss));
+}
+
+/* Grundriss zeichnet sich mit dem Scrollen */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ablauf-buehne {
+      view-timeline: --ablauf block;
+    }
+    .ablauf-plan :is(path, rect) {
+      stroke-dasharray: 1;
+      animation: zeichnen linear both;
+      animation-timeline: --ablauf;
+    }
+    /* Zwei Klassen, weil die Kurzform animation oben den Bereich sonst zurücksetzt */
+    .ablauf-plan .p1 > * {
+      animation-range: entry 35% contain 5%;
+    }
+    .ablauf-plan .p2 > * {
+      animation-range: contain 0% contain 20%;
+    }
+    .ablauf-plan .p3 > * {
+      animation-range: contain 15% contain 60%;
+    }
+    .ablauf-plan .p4 > * {
+      animation-range: contain 55% contain 85%;
+    }
+    @media (min-width: 64rem) {
+      .ablauf-schritte > li {
+        animation: schaerfen linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+    @media (max-width: 63.99rem) {
+      /* Der Plan steht hier über den Schritten: fertig, bevor er die Bildmitte verlässt */
+      .ablauf-plan {
+        view-timeline: --ablauf block;
+      }
+      .ablauf-plan .p1 > * {
+        animation-range: entry 30% contain 10%;
+      }
+      .ablauf-plan .p2 > * {
+        animation-range: contain 5% contain 20%;
+      }
+      .ablauf-plan .p3 > * {
+        animation-range: contain 15% contain 45%;
+      }
+      .ablauf-plan .p4 > * {
+        animation-range: contain 40% contain 60%;
+      }
+      /* Ohne Zeiger übernimmt der Bildlauf: Die Kachel in der Mitte ist hell */
+      .branchen-bild {
+        animation: mitte-hell linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+}
+@keyframes schaerfen {
+  from {
+    opacity: 0.6;
+  }
+}
+@keyframes mitte-hell {
+  0%,
+  100% {
+    filter: brightness(0.5);
+  }
+  40%,
+  60% {
+    filter: brightness(1);
+  }
+}
+@keyframes zeichnen {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Projektfoto wächst zur Projektansicht */
+html[data-projekt]::view-transition-group(projektbild) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease);
+}
+html[data-projekt]::view-transition-old(projektbild),
+html[data-projekt]::view-transition-new(projektbild) {
+  height: 100%;
+  object-fit: cover;
+}
