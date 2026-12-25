@@ -45,7 +45,7 @@ export function Fuss() {
           <Spalte titel="Branchen" links={BRANCHEN.map((b) => ({ titel: b.name, href: `/branchen/${b.slug}` }))} />
           <Spalte titel="Unternehmen" links={[...FUSSNAVIGATION]} />
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-weiss/20 pt-6 text-sm text-weiss/75 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-linie-hell pt-6 text-sm text-weiss/75 lg:flex-row lg:items-center lg:justify-between">
           <p>© {new Date().getFullYear()} {FIRMA.name}. Monatsraten netto und nur für Gewerbekunden. Privatkunden erhalten ein eigenes Angebot.</p>
           <ul className="flex flex-wrap gap-x-6">
             {RECHTLICHES.map((r) => (

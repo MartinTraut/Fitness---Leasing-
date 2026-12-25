@@ -36,7 +36,7 @@ export function Mobilleiste() {
     }
   }, [pfad])
 
-  const symbol = "grid size-12 shrink-0 place-items-center"
+  const symbol = "grid size-12 shrink-0 place-items-center font-semibold"
   return (
     <div
       inert={!da}

@@ -19,7 +19,7 @@ export function KundenWahl({ className, dunkel, groesse = "normal" }: { classNam
     <fieldset className={className}>
       <legend className="sr-only">Sind Sie Firma oder Privatkunde?</legend>
       <div
-        className={cn("kunden-wahl rund relative grid grid-cols-2 p-1", gross ? "w-full max-w-md" : "w-fit", dunkel ? "bg-weiss/12" : "bg-weiss shadow-[inset_0_0_0_1px_var(--linie)]")}
+        className={cn("kunden-wahl rund relative grid grid-cols-2 p-1", gross ? "w-full max-w-md" : "w-fit", dunkel ? "bg-weiss/12 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]" : "bg-weiss shadow-[inset_0_0_0_1px_var(--linie)]")}
         data-dunkel={dunkel}
       >
         <span aria-hidden className="schieber marke rund-innen absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] bg-laub transition-transform duration-300 ease-griff" />

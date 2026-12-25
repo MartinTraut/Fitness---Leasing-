@@ -47,7 +47,7 @@ export function Ablauf() {
       </div>
       <ol className="ablauf-schritte lg:pt-3">
         {SCHRITTE.map((s, i) => (
-          <li key={s.titel} className={cn("grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-4 border-t border-graphit/25 py-7 first:border-0 first:pt-0 lg:py-10", s.nurFirma && "nur-firma")}>
+          <li key={s.titel} className={cn("grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-4 border-t border-linie py-7 first:border-0 first:pt-0 lg:py-10", s.nurFirma && "nur-firma")}>
             <span className="t-zwischen text-stahl">{i + 1}</span>
             <div>
               <h3 className="t-zwischen">{s.titel}</h3>

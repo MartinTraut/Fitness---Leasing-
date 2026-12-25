@@ -285,26 +285,27 @@ export const REFERENZEN: Referenz[] = [
 ]
 
 /** Projekte mit Vorgeschichte – Startseite */
-/** verlauf: aus den Farben des jeweiligen Fotos (Mahagoni, Leder, Schiefer, Cognac) */
+/** verlauf: aus den Farben des jeweiligen Fotos (Mahagoni, Leder, Schiefer, Cognac).
+ *  Jede Stufe hat in allen vier Karten dieselbe Helligkeit, damit sie gleich schwer wirken. */
 export const GESCHICHTEN = [
   {
     ref: "mokni-bad-wildbad",
-    verlauf: "linear-gradient(150deg, #2a100c 0%, #64291a 55%, #94532a 100%)",
+    verlauf: "linear-gradient(in oklch 150deg, oklch(0.215 0.044 30) 0%, oklch(0.36 0.089 35) 55%, oklch(0.51 0.103 51) 100%)",
     titel: "Hier wurde früher serviert.",
   },
   {
     ref: "golf-resort-bad-waldsee",
-    verlauf: "linear-gradient(150deg, #1f1a15 0%, #54381d 55%, #96602a 100%)",
+    verlauf: "linear-gradient(in oklch 150deg, oklch(0.215 0.012 67) 0%, oklch(0.36 0.057 63) 55%, oklch(0.51 0.098 63) 100%)",
     titel: "Hier standen früher die Golfcaddys.",
   },
   {
     ref: "revier-saas-fee",
-    verlauf: "linear-gradient(150deg, #101c28 0%, #2a4458 55%, #4d6f80 100%)",
+    verlauf: "linear-gradient(in oklch 150deg, oklch(0.215 0.029 249) 0%, oklch(0.36 0.047 243) 55%, oklch(0.51 0.047 230) 100%)",
     titel: "Hierher kommt kein Lastwagen.",
   },
   {
     ref: "clostermanns-hof",
-    verlauf: "linear-gradient(150deg, #1c1312 0%, #55281a 55%, #9a4a1c 100%)",
+    verlauf: "linear-gradient(in oklch 150deg, oklch(0.215 0.015 26) 0%, oklch(0.36 0.071 38) 55%, oklch(0.51 0.121 47) 100%)",
     titel: "Hier gilt der Denkmalschutz.",
   },
 ] as const

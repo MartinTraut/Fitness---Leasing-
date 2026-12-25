@@ -47,7 +47,7 @@ export default function Geraete() {
             </div>
             <dl>
               {g.geraete.map((x) => (
-                <div key={x.name} className="border-b border-graphit/25 py-6 first:pt-0 lg:first:pt-2">
+                <div key={x.name} className="border-b border-linie py-6 first:pt-0 lg:first:pt-2">
                   <dt className="t-zwischen">{x.name}</dt>
                   <dd className="mt-1.5 text-stahl">{x.text}</dd>
                 </div>
@@ -61,7 +61,7 @@ export default function Geraete() {
           <h2 id="marken" className="t-titel max-w-[22ch]">Vier Marken empfehlen wir besonders oft</h2>
           <ul className="mt-10 grid gap-x-12 sm:grid-cols-2">
             {MARKEN.map((m) => (
-              <li key={m.name} className="border-t border-graphit/25 py-7">
+              <li key={m.name} className="border-t border-linie py-7">
                 <h3 className="t-titel">{m.name}</h3>
                 <p className="mt-2 max-w-[42ch] text-stahl">{m.text}</p>
               </li>

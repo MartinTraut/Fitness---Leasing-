@@ -151,7 +151,7 @@ export default function Startseite() {
             <p className="t-lead mt-6 text-stahl">
               Horst Kellner führt die Fitness Leasing GmbH und betreut Projekte persönlich, vom ersten Anruf bis zur Einweisung vor Ort.
             </p>
-            <blockquote className="mt-10 border-t border-graphit/25 pt-6">
+            <blockquote className="mt-10 border-t border-linie pt-6">
               <p className="t-zwischen">„Herzlichen Dank, Herr Kellner, für den erstklassigen Fitnessraum!“</p>
               <footer className="mt-2 text-stahl">Familie Schulz, Hotel Alexa</footer>
             </blockquote>

@@ -36,7 +36,7 @@ export function Faq({ fragen, titel = "Häufige Fragen", text }: { fragen: Frage
                   >
                     {f.frage}
                     <span className={cn("mt-0.5 grid size-7 shrink-0 place-items-center transition-[rotate,color] duration-300 ease-griff", an ? "rotate-45 text-laub" : "text-stahl")}>
-                      <Plus className="size-6" strokeWidth={1.75} aria-hidden />
+                      <Plus className="size-6" aria-hidden />
                     </span>
                   </button>
                 </h3>

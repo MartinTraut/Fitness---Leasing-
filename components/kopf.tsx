@@ -111,7 +111,10 @@ export function Kopf({ branchen }: { branchen: { titel: string; href: string }[]
             <Image src="/logo.png" alt="Fitness Leasing" width={707} height={164} className="h-10 w-auto" sizes="190px" />
             <button type="button" onClick={schliessen} className="-mr-2 flex min-h-11 items-center gap-2 px-3 font-semibold">
               Schließen
-              <X className="size-5" aria-hidden />
+              <span className="symbole" aria-hidden>
+                <Menu data-an={!offen} className="symbol size-5" />
+                <X data-an={offen} className="symbol size-5" />
+              </span>
             </button>
           </div>
           <KundenWahl groesse="gross" className="mt-1 mb-3 [&_.kunden-wahl]:max-w-none [&_.kunden-wahl]:bg-weiss" />

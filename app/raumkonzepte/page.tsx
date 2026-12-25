@@ -70,7 +70,7 @@ export default function Raumkonzepte() {
           <h2 id="leistungen" className="t-titel max-w-[20ch]">Was wir übernehmen</h2>
           <dl className="mt-10 grid gap-x-16 sm:grid-cols-2">
             {LEISTUNGEN.map((l) => (
-              <div key={l.titel} className={cn("border-t border-graphit/25 py-6", l.nurFirma && "nur-firma")}>
+              <div key={l.titel} className={cn("border-t border-linie py-6", l.nurFirma && "nur-firma")}>
                 <dt className="t-klein">{l.titel}</dt>
                 <dd className="mt-1.5 max-w-[52ch] text-stahl">{l.privat ? <><span className="nur-firma">{l.text}</span><span className="nur-privat">{l.privat}</span></> : l.text}</dd>
               </div>

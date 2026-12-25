@@ -9,14 +9,17 @@
 ------------------------------------------------------------------- */
 
 :root {
-  --weiss: #ffffff;
-  --estrich: #eff1ec;
-  --estrich-tief: #e2e6dc;
-  --graphit: #262b29;
-  --laub: #71ab2b;
-  --stahl: #575d5a;
-  --linie: #d5d9d2;
-  --herz: #d8232a;
+  --weiss: oklch(1 0 0);
+  --estrich: oklch(0.9552 0.0070 124.45);
+  --estrich-tief: oklch(0.9191 0.0140 124.56);
+  --graphit: oklch(0.2834 0.0080 169.80);
+  --laub: oklch(0.6767 0.1665 131.24);
+  --laub-hell: oklch(0.7275 0.1672 130.49);
+  --stahl: oklch(0.4720 0.0089 164.64);
+  /* Halbtransparent: passt sich jeder Fläche an */
+  --linie: rgb(0 0 0 / 0.12);
+  --linie-hell: rgb(255 255 255 / 0.12);
+  --herz: oklch(0.5684 0.2129 25.98);
 
   --background: var(--weiss);
   --foreground: var(--graphit);
@@ -32,17 +35,28 @@
   --muted-foreground: var(--stahl);
   --accent: var(--estrich);
   --accent-foreground: var(--graphit);
-  --destructive: #b4161c;
+  --destructive: oklch(0.4927 0.1891 26.62);
   --border: var(--linie);
-  --input: #868c88;
+  --input: oklch(0.2834 0.008 169.8 / 0.58);
   --ring: var(--graphit);
 
   --korn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23k)'/%3E%3C/svg%3E");
+
+  /* Ecken in Ecken: innen = außen minus Abstand */
+  --ecke: 0.9rem;
+  --abstand: 0.25rem;
 
   --rand: clamp(1.25rem, 4vw, 4rem);
   --abschnitt: clamp(4rem, 6.5vw + 2.25rem, 8.5rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --kopf: 4.5rem;
+}
+
+/* Eine Superellipse wirkt bei gleichem Wert spitzer, deshalb mehr Radius */
+@supports (corner-shape: squircle) {
+  :root {
+    --ecke: 1.45rem;
+  }
 }
 
 @theme inline {
@@ -54,7 +68,9 @@
   --color-graphit: var(--graphit);
   --color-laub: var(--laub);
   --color-stahl: var(--stahl);
+  --color-laub-hell: var(--laub-hell);
   --color-linie: var(--linie);
+  --color-linie-hell: var(--linie-hell);
   --color-herz: var(--herz);
 
   --color-background: var(--background);
@@ -138,24 +154,24 @@
   /* Licht fällt in den Raum: Alle Verläufe sind Aufhellungen des Logo-Grüns. */
   .licht-hero {
     background:
-      radial-gradient(48% 58% at 74% 52%, #fcfdf6 0%, rgb(252 253 246 / 0) 100%),
-      radial-gradient(60% 60% at 100% 100%, #cfe3b3 0%, rgb(207 227 179 / 0) 100%),
-      radial-gradient(50% 55% at 0% 100%, #e3edd4 0%, rgb(227 237 212 / 0) 100%),
+      radial-gradient(48% 58% at 74% 52%, oklch(0.9914 0.0092 113.15) 0%, oklch(0.9914 0.0092 113.15 / 0) 100%),
+      radial-gradient(60% 60% at 100% 100%, oklch(0.8887 0.0673 126.13) 0%, oklch(0.8887 0.0673 126.13 / 0) 100%),
+      radial-gradient(50% 55% at 0% 100%, oklch(0.9319 0.0348 124.89) 0%, oklch(0.9319 0.0348 124.89 / 0) 100%),
       var(--estrich);
   }
   .licht {
     background:
-      radial-gradient(70% 90% at 100% 0%, #fafcf5 0%, rgb(250 252 245 / 0) 100%),
-      radial-gradient(70% 100% at 0% 100%, #d9e8c3 0%, rgb(217 232 195 / 0) 100%),
+      radial-gradient(70% 90% at 100% 0%, oklch(0.9876 0.0094 119.57) 0%, oklch(0.9876 0.0094 119.57 / 0) 100%),
+      radial-gradient(70% 100% at 0% 100%, oklch(0.9101 0.0517 125.40) 0%, oklch(0.9101 0.0517 125.40 / 0) 100%),
       var(--estrich);
   }
   /* wie .licht, geht aber oben und unten ohne Kante in Weiß über */
   .licht-fluss {
     background:
       linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 0) 22%, rgb(255 255 255 / 0) 78%, #fff 100%),
-      radial-gradient(65% 75% at 4% 66%, #d5e6bd 0%, rgb(213 230 189 / 0) 100%),
-      radial-gradient(60% 70% at 96% 30%, #e2edd1 0%, rgb(226 237 209 / 0) 100%),
-      #f1f4ed;
+      radial-gradient(65% 75% at 4% 66%, oklch(0.9016 0.0574 125.87) 0%, oklch(0.9016 0.0574 125.87 / 0) 100%),
+      radial-gradient(60% 70% at 96% 30%, oklch(0.9304 0.0389 124.66) 0%, oklch(0.9304 0.0389 124.66 / 0) 100%),
+      oklch(0.9629 0.0098 125.68);
   }
   /* Überlauf von Weiß in das Logo-Grün: oben ohne Kante aus der Seite heraus, nach unten und zu den Rändern
      kräftiger. Gleiche Bauart wie .licht-fluss, dazu wandert das Licht langsam. */
@@ -163,7 +179,7 @@
     position: relative;
     isolation: isolate;
     overflow: clip;
-    background: linear-gradient(to bottom, #fff 0%, #eff5e6 24%, #dcebc6 62%, #c3dd9f 100%);
+    background: linear-gradient(in oklch to bottom, #fff 0%, oklch(0.9615 0.0208 124.66) 24%, oklch(0.9192 0.0516 125.39) 62%, oklch(0.8630 0.0868 126.62) 100%);
   }
   .gruen::before,
   .gruen::after {
@@ -176,9 +192,9 @@
     inset: -18%;
     background:
       radial-gradient(36% 40% at 44% 50%, rgb(255 255 255 / 0.85) 0%, rgb(255 255 255 / 0) 100%),
-      radial-gradient(46% 52% at 10% 84%, rgb(113 171 43 / 0.62) 0%, rgb(113 171 43 / 0) 100%),
-      radial-gradient(40% 58% at 94% 62%, rgb(113 171 43 / 0.55) 0%, rgb(113 171 43 / 0) 100%),
-      radial-gradient(44% 34% at 62% 96%, rgb(150 200 80 / 0.5) 0%, rgb(150 200 80 / 0) 100%);
+      radial-gradient(46% 52% at 10% 84%, oklch(0.6767 0.1665 131.24 / 0.62) 0%, oklch(0.6767 0.1665 131.24 / 0) 100%),
+      radial-gradient(40% 58% at 94% 62%, oklch(0.6767 0.1665 131.24 / 0.55) 0%, oklch(0.6767 0.1665 131.24 / 0) 100%),
+      radial-gradient(44% 34% at 62% 96%, oklch(0.7730 0.1589 128.67 / 0.5) 0%, oklch(0.7730 0.1589 128.67 / 0) 100%);
     mask-image: linear-gradient(to bottom, transparent 16%, #000 48%);
     animation: licht-wandern 16s ease-in-out infinite alternate;
   }
@@ -202,20 +218,35 @@
 
   /* Weiche Ecken wie die Strichenden im Logo. Wo der Browser es kann, als Superellipse. */
   .rund {
-    border-radius: 0.9rem;
+    border-radius: var(--ecke);
   }
   .rund-innen {
-    border-radius: 0.68rem;
+    border-radius: max(0px, calc(var(--ecke) - var(--abstand)));
   }
   @supports (corner-shape: squircle) {
-    .rund {
-      border-radius: 1.45rem;
-      corner-shape: squircle;
-    }
+    .rund,
     .rund-innen {
-      border-radius: 1.2rem;
       corner-shape: squircle;
     }
+  }
+
+  /* Symbole sind so kräftig wie die Schrift daneben (Strichbreiten an Mona Sans gemessen) */
+  .lucide {
+    stroke-width: var(--strich, 1.75);
+  }
+  .font-normal {
+    --strich: 1.75;
+  }
+  .font-medium {
+    --strich: 2.15;
+  }
+  .font-semibold,
+  .t-hero,
+  .t-titel,
+  .t-zwischen,
+  .t-klein,
+  .t-zahl {
+    --strich: 2.5;
   }
 
   /* Liste mit wandernder Markierung. Telefon: zwei Spalten, ab 64rem eine. */
@@ -513,6 +544,52 @@ html[data-kunde="privat"] .kunden-wahl[data-dunkel] label[data-wert="privat"] {
   }
 }
 
+/* Symbole kommen und gehen mit Unschärfe, zwei übereinander verschwimmen ineinander */
+.symbol {
+  transition:
+    opacity 200ms var(--ease),
+    filter 200ms var(--ease),
+    scale 200ms var(--ease);
+}
+.symbol[data-an="false"] {
+  opacity: 0;
+  filter: blur(4px);
+  scale: 0.8;
+}
+.symbole {
+  display: grid;
+}
+.symbole > * {
+  grid-area: 1 / 1;
+}
+
+/* Waagerechte Leisten laufen weich aus, nur auf der Seite, auf der noch Inhalt kommt */
+@property --aus-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --aus-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.leiste {
+  transition:
+    --aus-l 200ms var(--ease),
+    --aus-r 200ms var(--ease);
+}
+.leiste[data-links] {
+  /* nur der Seitenrand: Die eingerastete Karte bleibt scharf */
+  --aus-l: var(--rand);
+}
+.leiste[data-rechts] {
+  --aus-r: clamp(2.5rem, 10vw, 4.5rem);
+}
+.leiste:is([data-links], [data-rechts]) {
+  mask-image: linear-gradient(to right, transparent, #000 var(--aus-l), #000 calc(100% - var(--aus-r)), transparent);
+}
+
 /* Aufklappen ohne Höhenmessung */
 .klappe {
   display: grid;
@@ -562,6 +639,14 @@ html[data-ruhe] .klappe {
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  /* Symbole blenden kurz über, ohne Größe und Unschärfe */
+  .symbol {
+    transition: opacity 120ms linear !important;
+  }
+  .symbol[data-an="false"] {
+    filter: none;
+    scale: none;
   }
 }
 

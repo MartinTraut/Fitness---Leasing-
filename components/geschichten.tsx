@@ -1,3 +1,4 @@
+import { Leiste } from "@/components/leiste"
 import { ProjektBild } from "@/components/projekte"
 import { GESCHICHTEN, referenz } from "@/lib/inhalt/referenzen"
 
@@ -5,7 +6,7 @@ const REIHE = GESCHICHTEN.map((g) => g.ref)
 
 export function Geschichten() {
   return (
-    <ul className="stapel keine-leiste -mx-(--rand) flex snap-x snap-mandatory scroll-px-(--rand) gap-3 overflow-x-auto overscroll-x-contain px-(--rand) lg:mx-0 lg:grid lg:gap-10 lg:overflow-visible lg:px-0">
+    <Leiste als="ul" className="stapel -mx-(--rand) flex snap-x snap-mandatory scroll-px-(--rand) gap-3 overscroll-x-contain px-(--rand) lg:mx-0 lg:grid lg:gap-10 lg:overflow-visible lg:px-0">
       {GESCHICHTEN.map((g, i) => {
         const r = referenz(g.ref)
         return (
@@ -15,7 +16,7 @@ export function Geschichten() {
               <div className="flex flex-col p-6 sm:p-9 lg:p-11">
                 <h3 className="t-zwischen lg:text-[clamp(1.75rem,1.5vw+0.9rem,2.5rem)]">{g.titel}</h3>
                 <p className="mt-4 mb-7 text-weiss/90 lg:text-[1.1875rem]">{r.text}</p>
-                <div className="mt-auto border-t border-weiss/30 pt-4">
+                <div className="mt-auto border-t border-linie-hell pt-4">
                   <p className="t-klein">{r.name}</p>
                   <p className="text-weiss/85">{r.ort}{r.jahr && `, ${r.jahr}`}</p>
                 </div>
@@ -24,6 +25,6 @@ export function Geschichten() {
           </li>
         )
       })}
-    </ul>
+    </Leiste>
   )
 }

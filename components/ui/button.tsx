@@ -7,7 +7,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        haupt: "bg-laub text-graphit hover:bg-[#82bb3c]",
+        haupt: "bg-laub text-graphit hover:bg-laub-hell",
         linie:
           "text-graphit shadow-[inset_0_0_0_1.5px_var(--graphit)] hover:bg-graphit hover:text-weiss",
       },

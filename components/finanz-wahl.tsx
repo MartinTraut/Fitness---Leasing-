@@ -37,7 +37,7 @@ function Wege({ name, frage, wege, className, children }: { name: string; frage:
       <fieldset>
         <legend className="sr-only">{frage}</legend>
         {/* Eine Fläche statt vier Kästen: Die Markierung wandert zur gewählten Zeile */}
-        <div className="rund bg-weiss p-1.5">
+        <div className="rund bg-weiss p-(--abstand) [--abstand:0.375rem]">
           <div
             className="relative grid auto-rows-fr grid-cols-2 lg:grid-cols-1"
             style={{ "--n": n, "--mx": n % 2, "--my": Math.floor(n / 2), "--mz": Math.ceil(wege.length / 2), "--dz": wege.length } as React.CSSProperties}
@@ -50,7 +50,7 @@ function Wege({ name, frage, wege, className, children }: { name: string; frage:
             >
               <input type="radio" name={name} className="sr-only" checked={n === i} onChange={() => setN(i)} />
               <span className={cn("transition-[translate] duration-300 ease-griff", n !== i && "lg:group-hover/zeile:translate-x-1.5")}>{w.ziel}</span>
-              <Check aria-hidden className={cn("size-5 shrink-0 transition-[opacity,filter,scale] duration-220 max-sm:hidden", n !== i && "scale-60 opacity-0 blur-[4px]")} />
+              <Check aria-hidden data-an={n === i} className="symbol size-5 shrink-0 max-sm:hidden" />
             </label>
           ))}
           </div>

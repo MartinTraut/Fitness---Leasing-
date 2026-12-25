@@ -2,6 +2,7 @@
 
 import { startTransition, useState, ViewTransition } from "react"
 
+import { Leiste } from "@/components/leiste"
 import { ProjektBild } from "@/components/projekte"
 import { REFERENZEN, type Kategorie, type Referenz } from "@/lib/inhalt/referenzen"
 import { cn } from "@/lib/utils"
@@ -49,7 +50,7 @@ export function ReferenzRaster({ liste = REFERENZEN, filter }: { liste?: Referen
   return (
     <>
       {filter && (
-        <div className="keine-leiste -mx-(--rand) mb-10 overflow-x-auto px-(--rand)" role="group" aria-label="Referenzen filtern">
+        <Leiste className="-mx-(--rand) mb-10 px-(--rand)" role="group" aria-label="Referenzen filtern">
           <div className="flex w-max min-w-full gap-7 border-b border-linie sm:gap-9">
             {FILTER.map((f) => {
               const an = f.art === art
@@ -66,7 +67,7 @@ export function ReferenzRaster({ liste = REFERENZEN, filter }: { liste?: Referen
               )
             })}
           </div>
-        </div>
+        </Leiste>
       )}
       <div className="@container">
       <ul className={cn("grid gap-x-6 sm:grid-cols-2", filter ? "lg:auto-rows-[1cqw] lg:grid-cols-3" : cn("gap-y-9", liste.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"))}>

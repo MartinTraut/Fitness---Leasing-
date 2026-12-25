@@ -26,8 +26,8 @@ export function Preisliste({ kunde }: { kunde: Kunde }) {
                 ) : (
                   <span className="text-right font-semibold">Preis nach <br className="sm:hidden" />Geräteauswahl</span>
                 )}
-                <span className={cn("grid size-9 place-items-center transition-[rotate,color] duration-300 ease-griff", an ? "rotate-45 text-laub" : "text-stahl")}>
-                  <Plus className="size-7" strokeWidth={1.75} aria-hidden />
+                <span className={cn("grid size-9 place-items-center font-semibold transition-[rotate,color] duration-300 ease-griff", an ? "rotate-45 text-laub" : "text-stahl")}>
+                  <Plus className="size-7" aria-hidden />
                 </span>
               </button>
             </h2>

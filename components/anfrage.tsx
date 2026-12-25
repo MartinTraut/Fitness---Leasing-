@@ -60,7 +60,7 @@ function Felder({ name, frage, optionen, wert, fehler, masse, setze }: {
                   style={{ width: `${Math.sqrt(flaeche || 20) * 0.46}rem`, height: `${Math.sqrt(flaeche || 20) * 0.34}rem` }}
                 />
               )}
-              <Check aria-hidden className={cn("absolute top-2.5 right-3 size-4.5 transition-[opacity,filter,scale] duration-220 ease-griff", !an && "scale-60 opacity-0 blur-[4px]")} />
+              <Check aria-hidden data-an={an} className="symbol absolute top-2.5 right-3 size-4.5" />
             </label>
           )
         })}
@@ -306,7 +306,11 @@ function Formular() {
           </button>
         )}
         <Button type="submit" size="gross" aria-disabled={status === "sendet"} className="max-sm:flex-1">
-          {status === "sendet" && <LoaderCircle className="animate-spin" aria-hidden />}
+          {status === "sendet" && (
+            <span className="animate-[einblenden_200ms_var(--ease)]">
+              <LoaderCircle className="animate-spin" aria-hidden />
+            </span>
+          )}
           {schritt < 2 ? "Weiter" : status === "sendet" ? "Wird gesendet" : status === "fehler" ? "Erneut senden" : "Angebot anfordern"}
         </Button>
       </div>

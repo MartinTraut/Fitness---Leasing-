@@ -264,7 +264,7 @@ export function RaumPlaner({ kopf }: { kopf: React.ReactNode }) {
                 grundriss === an ? "text-graphit" : "text-stahl/80 after:scale-x-0 hover:text-graphit"
               )}
             >
-              <Symbol className="size-6" strokeWidth={1.75} aria-hidden />
+              <Symbol className="size-6" aria-hidden />
             </button>
           ))}
         </div>

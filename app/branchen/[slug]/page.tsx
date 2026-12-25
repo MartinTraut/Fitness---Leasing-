@@ -49,7 +49,7 @@ export default async function BranchenSeite({ params }: Props) {
           <h2 id="punkte" className="t-titel">{b.punkteTitel}</h2>
           <dl className="grid gap-x-12 sm:grid-cols-2">
             {b.punkte.map((p) => (
-              <div key={p.titel} className="border-t border-graphit/25 py-6">
+              <div key={p.titel} className="border-t border-linie py-6">
                 <dt className="t-zwischen">{p.titel}</dt>
                 <dd className="mt-2 text-stahl">{p.text}</dd>
               </div>
@@ -63,7 +63,7 @@ export default async function BranchenSeite({ params }: Props) {
           <h2 id="flaechen" className="t-titel">{b.flaechenTitel}</h2>
           <dl className="mt-10">
             {b.flaechen.map((f) => (
-              <div key={f.mass} className="grid items-baseline gap-x-12 gap-y-2 border-t border-graphit/25 py-7 lg:grid-cols-2">
+              <div key={f.mass} className="grid items-baseline gap-x-12 gap-y-2 border-t border-linie py-7 lg:grid-cols-2">
                 <dt className="t-titel">{f.mass}</dt>
                 <dd className="t-lead text-stahl">{f.text}</dd>
               </div>
